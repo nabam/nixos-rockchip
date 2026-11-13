@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
     domain = "codeberg.org";
     owner = "raboof";
     repo = "bes2600";
-    rev = "7b5e6610b785c20027b46d237c9cabc9761e1459";
-    hash = "sha256-lR1xw+KC0D+XykMgdu5ZELBUdJ4n8iLv9foqsLKYC5o=";
+    rev = "f6490f3cf11816639e65c989afc83c5b3c04e0e8";
+    hash = "sha256-it7hRe/QfnVuwNJ3rnder0/IzWYxxSzuK/k/DPIsX74=";
   };
   sourceRoot = "source/bes2600";
   hardeningDisable = [

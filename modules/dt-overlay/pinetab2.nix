@@ -256,6 +256,12 @@
             sdio = fdt.path_offset("/mmc@fe2c0000")
             fdt.delprop(sdio, "vmmc-supply")
 
+            # don't wake up the system with the hall sensor
+            # as recommended in https://wiki.pine64.org/wiki/PineTab2#Keyboard_cover
+            hall_sensor = fdt.path_offset("/gpio-keys/event-hall-sensor")
+            fdt.delprop(hall_sensor, "wakeup-source")
+            fdt.delprop(hall_sensor, "wakeup-event-action")
+
             fdt.pack()
 
             with open(sys.argv[1], "wb") as f:

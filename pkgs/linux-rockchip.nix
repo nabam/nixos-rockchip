@@ -187,8 +187,8 @@ in
     }
   );
 
-  linux_testing_pinetab_unstable = pkgs.linuxKernel.packagesFor (
-    pkgs.linuxKernel.kernels.linux_testing.override {
+  linux_latest_pinetab_unstable = pkgs.linuxKernel.packagesFor (
+    pkgs.linuxKernel.kernels.linux_latest.override {
       kernelPatches = pinetabKernelPatches;
     }
   );

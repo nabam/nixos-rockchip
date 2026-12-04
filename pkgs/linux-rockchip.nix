@@ -41,127 +41,46 @@ let
     STMMAC_ETH = yes;
     VIDEO_HANTRO_ROCKCHIP = yes;
   };
-  pinetabKernelConfig = with lib.kernel; {
-    DRM_PANEL_BOE_TH101MB31UIG002_28A = yes;
-  };
   pinetabKernelPatches = [
     {
-      name = "Enable backlight in defconfig";
-      patch = ./backlight-7.0.patch;
-    }
-    {
       name = "power: supply: rk817: Fix battery capacity sanity check calculation";
-      patch = (
-        pkgs.fetchpatch {
-          name = "rk817-sanity.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/065a04c34f2bea5bde99c79b759d9a7416bfe7f2.patch";
-          hash = "sha256-CU0rzv4M5dUEfCPBAxydhBRH4gY6EaAwiCvhQijP1E0=";
-        }
-      );
-    }
-
-    # The mmc-pwrseq change cannot be done in an overlay
-    {
-      name = "arm64: dts: rockchip: pinetab2: Add Bestechnic BES2600 device node";
-      patch = (
-        pkgs.fetchpatch {
-          name = "sdmmc1-pwrseq.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/93f677cdb83fd0e197056efa228da78c0fd8a576.patch";
-          hash = "sha256-bYR/QEB2mgrMW9FXp1/d9k2kWvAfmM3t4nLxcGOG/+Q=";
-        }
-      );
-    }
-    {
-      name = "usb: typec: husb311: Add HUSB311 TCPI driver";
-      patch = (
-        pkgs.fetchpatch {
-          name = "husb311.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/be6042fa9bda9cab4da6f35a40083be2c420043b.patch";
-          hash = "sha256-q3LcyGnyj6EkqVGvoz6qPz2nLOb3QJNIQxKuZjJIUzU=";
-        }
-      );
+      patch = ./patches/linux/7.3/rk817-sanity.patch;
     }
     {
       name = "usb: typec: typec-extcon: Add typec -> extcon bridge driver";
-      patch = (
-        pkgs.fetchpatch {
-          name = "typec-extcon.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/cbb637d5f28d43b665fbdb065f4fbd41d99b26b5.patch";
-          hash = "sha256-PZ9iztEHJZR1YFP/uCednNncGMqr94eEcaBvwe7gnfQ=";
-        }
-      );
+      patch = ./patches/linux/7.3/typec-extcon.patch;
     }
     {
       name = "usb: typec: typec-extcon: Allow to force reset on each mux change";
-      patch = (
-        pkgs.fetchpatch {
-          name = "typec-extcon-reset.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/ba040cc6d03c480e2a0d456c8ffa70267f1e7fc9.patch";
-          hash = "sha256-IDElXsEk8hCz9H8wwkpppI5WC6iz0mjLNgJZSzrnle4=";
-        }
-      );
+      patch = ./patches/linux/7.3/typec-extcon-reset.patch;
     }
     {
       name = "phy: phy-rockchip-inno-usb2: Decrease delay between port init and charger detection";
-      patch = (
-        pkgs.fetchpatch {
-          name = "inno-usb2-delay.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/f49ea8937e24d70e55487ff9b01cd4e567436954.patch";
-          hash = "sha256-gUh0ECcJB++50uWTqygvPIsAWSDAAg4HTDPPsHVD0mo=";
-        }
-      );
+      patch = ./patches/linux/7.3/inno-usb2-delay.patch;
     }
     {
       name = "phy: rockchip-inno-usb2: More robust charger detection extcon updates";
-      patch = (
-        pkgs.fetchpatch {
-          name = "inno-usb2-extcon-updates.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/ba156be36961ff68f7dc324b12f32f999bf0d7aa.patch";
-          hash = "sha256-rAAvLpffxcPA8d3+QX5gCVp8grlqza4CdxGOa306PmI=";
-        }
-      );
-    }
-    # "Add support for RV1106/RV1103" and "Add RK3568 PHY tuning" are
-    # upstream in 7.2; reapplying them double-defines phy_base and friends.
-    {
-      name = "arm64: dts: rockchip: pinetab2: Change SD card speed to SDR50";
-      patch = (
-        pkgs.fetchpatch {
-          name = "sd-card-speed.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/1175e9059926724ccf363397611f6fb53925ce0e.patch";
-          hash = "sha256-0e8JQAJRj6hvdsjHqy9EZieVz1NypBGGpbYoZQSlF1c=";
-        }
-      );
+      patch = ./patches/linux/7.3/inno-usb2-extcon-updates.patch;
     }
     {
       name = "net: bluetooth: Add quirk for broken LE buffer size v2";
-      patch = (
-        pkgs.fetchpatch {
-          name = "bt-quirk-le-buffer.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/c3638c132135b290e40bb5303815af0d9b69803e.patch";
-          hash = "sha256-qOSGSkXMvT6MaZRSgjOPiFRLs/kbrRkEcRYWEpyQdI4=";
-        }
-      );
+      patch = ./patches/linux/7.3/bt-quirk-le-buffer.patch;
     }
     {
       name = "drm/panel: boe-th101mb31ig002: Prepare the previous controller to LP-11";
-      patch = (
-        pkgs.fetchpatch {
-          name = "boe-th101mb31ig002-lp11.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/7398078b7d9fd557b4935c313f26581d3319060e.patch";
-          hash = "sha256-gA+QKzTTsd5L7eT/GRFmjlfKUIIajMgeTDWEUsX3Ayg=";
-        }
-      );
+      patch = ./patches/linux/7.3/boe-th101mb31ig002-lp11.patch;
     }
     {
       name = "drm/panel: boe-th101mb31ig002: Longer delay on sleep out mode";
-      patch = (
-        pkgs.fetchpatch {
-          name = "boe-th101mb31ig002-delay-on-sleep-outmode.patch";
-          url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/120e2e838e3afa35d0159f8f3239e02f2b6c7822.patch";
-          hash = "sha256-gl7eO3pWakfxiJbborFSAs/Jo2O+o1JvIBdNcXtRgoY=";
-        }
-      );
+      patch = ./patches/linux/7.3/boe-th101mb31ig002-delay-on-sleep-outmode.patch;
+    }
+    {
+      name = "drm/rockchip: vop2: Add clock resets support";
+      patch = ./patches/linux/7.3/vop2-clock-reset-support.patch;
+    }
+    {
+      name = "drm/rockchip: vop2: Add core reset support";
+      patch = ./patches/linux/7.3/vop2-core-reset-support.patch;
     }
   ];
   radxaRk2312BuildArgs = {
@@ -192,55 +111,27 @@ in
     pkgs.linuxKernel.kernels.linux_latest.override { structuredExtraConfig = kernelConfig; }
   );
 
-  linux_6_1_radxa_rk2312_stable = pkgs-stable.linuxKernel.packagesFor (
-    pkgs-stable.buildLinux radxaRk2312BuildArgs
-  );
-  linux_6_1_radxa_rk2312_unstable = pkgs.linuxKernel.packagesFor (
-    pkgs.buildLinux radxaRk2312BuildArgs
-  );
-
-  linux_6_18_pinetab_stable =
-    let
-      version = "6.18.10-danctnix1";
-    in
-    pkgs-stable.linuxKernel.packagesFor (
-      pkgs-stable.linuxKernel.kernels.linux_6_18.override {
-        argsOverride = {
-          src = pkgs.fetchFromGitea {
-            domain = "codeberg.org";
-            owner = "DanctNIX";
-            repo = "linux-pinetab2";
-            rev = "v${version}";
-            hash = "sha256-AOifTyqX8x0ea6jg1GQaoiehS0H1oat3C9HK9fgMKwg=";
-          };
-          inherit version;
-          modDirVersion = version;
-        };
-        kernelPatches = [
-          {
-            name = "Enable backlight in defconfig";
-            patch = ./backlight.patch;
-          }
-          {
-            name = "Fix rust lifetime specification";
-            patch = ./patches/linux/6.18/rust-lifetime.patch;
-          }
-        ];
-        structuredExtraConfig = kernelConfig // pinetabKernelConfig;
-      }
-    );
-
-  linux_7_2_pinetab_stable = pkgs-stable.linuxKernel.packagesFor (
-    pkgs-stable.linuxKernel.kernels.linux_7_2.override {
-      kernelPatches = pinetabKernelPatches;
-      structuredExtraConfig = kernelConfig // pinetabKernelConfig;
+  linux_latest_pinetab_stable = pkgs-stable.linuxKernel.packagesFor (
+    pkgs-stable.linuxKernel.kernels.linux_latest.override {
+      kernelPatches = pinetabKernelPatches ++ [
+        {
+          name = "usb: typec: husb311: Add HUSB311 TCPI driver";
+          patch = (
+            pkgs.fetchpatch {
+              name = "husb311.patch";
+              url = "https://codeberg.org/DanctNIX/linux-pinetab2/commit/be6042fa9bda9cab4da6f35a40083be2c420043b.patch";
+              hash = "sha256-q3LcyGnyj6EkqVGvoz6qPz2nLOb3QJNIQxKuZjJIUzU=";
+            }
+          );
+        }
+      ];
+      structuredExtraConfig = kernelConfig;
     }
   );
 
-  linux_7_2_pinetab_unstable = pkgs.linuxKernel.packagesFor (
-    pkgs.linuxKernel.kernels.linux_7_2.override {
+  linux_latest_pinetab_unstable = pkgs.linuxKernel.packagesFor (
+    pkgs.linuxKernel.kernels.linux_latest.override {
       kernelPatches = pinetabKernelPatches;
-      structuredExtraConfig = kernelConfig // pinetabKernelConfig;
     }
   );
 

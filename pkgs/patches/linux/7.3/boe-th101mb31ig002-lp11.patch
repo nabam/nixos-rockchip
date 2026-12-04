@@ -1,0 +1,24 @@
+From 7398078b7d9fd557b4935c313f26581d3319060e Mon Sep 17 00:00:00 2001
+From: Danct12 <danct12@disroot.org>
+Date: Fri, 22 May 2026 09:58:55 +0000
+Subject: [PATCH] drm/panel: boe-th101mb31ig002: Prepare the previous
+ controller to LP-11
+
+This display always boots into LP-11.
+---
+ drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
+index f33d4f855929..999a9db82a12 100644
+--- a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
++++ b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
+@@ -389,6 +389,8 @@ static int boe_th101mb31ig002_dsi_probe(struct mipi_dsi_device *dsi)
+ 	if (ret)
+ 		return ret;
+ 
++	ctx->panel.prepare_prev_first = true;
++
+ 	drm_panel_add(&ctx->panel);
+ 
+ 	ret = mipi_dsi_attach(dsi);

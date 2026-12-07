@@ -116,7 +116,7 @@ in
       kernelPatches = pinetabKernelPatches ++ [
         {
           name = "usb: typec: husb311: Add HUSB311 TCPI driver";
-          patch = ./patches/linux/7.3/vop2-core-reset-support.patch;
+          patch = ./patches/linux/7.3/husb311.patch;
         }
       ];
       structuredExtraConfig = kernelConfig;
